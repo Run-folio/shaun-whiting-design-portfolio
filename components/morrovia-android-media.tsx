@@ -1,0 +1,81 @@
+import Image from "next/image";
+import { CaseStudyPreviewImage } from "@/components/case-study-preview-image";
+import type { CaseStudyMedia } from "@/lib/case-studies";
+
+const root = "/morrovia/android";
+const heroScreens = [
+  { file: "overview", alt: "Android prototype trip overview with destinations, dates and stop cards" },
+  { file: "map", alt: "Android prototype map showing the route between Tokyo, Kanazawa and Takayama" },
+];
+const steps: CaseStudyMedia[] = [
+  { src: `${root}/itinerary.webp`, alt: "Kanazawa itinerary with a 16:00 slot marked Add a plan", caption: "Start in the itinerary" },
+  { src: `${root}/activity-picker.webp`, alt: "Activity picker with photos and Gold Leaf Crafting selected", caption: "Choose an activity" },
+  { src: `${root}/activity-added.webp`, alt: "Gold Leaf Crafting appears on Day 5, marked Not booked", caption: "Save it to the day" },
+];
+
+export function MorroviaAndroidHero() {
+  return (
+    <>
+      <figcaption className="font-mono">Android prototype</figcaption>
+      <div className="morro-android-hero-screens">
+        {heroScreens.map(({ file, alt }) => (
+          <Image key={file} src={`${root}/${file}.webp`} width={780} height={1688}
+            alt={alt} sizes="(max-width: 760px) 42vw, (max-width: 1700px) 26vw, 420px" />
+        ))}
+      </div>
+    </>
+  );
+}
+
+const transportApp: CaseStudyMedia = {
+  src: `${root}/transport.webp`, alt: "Android prototype transport showing the Tokyo to Kanazawa rail leg, estimated duration and Not booked status",
+  caption: "Android prototype",
+};
+
+export function MorroviaTransportComparison({ web }: { web: CaseStudyMedia }) {
+  const gallery = [transportApp, web];
+  return (
+    <div className="morro-transport-pair" aria-label="Transport in the Android prototype and web beta">
+      {gallery.map((item, index) => (
+        <figure key={item.src}>
+          <CaseStudyPreviewImage item={item} gallery={gallery} />
+          <figcaption>{index === 0 ? "Android prototype" : "Web beta"}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+export function MorroviaAndroidStory() {
+  return (
+    <section id="android-prototype" aria-labelledby="morro-android-title" className="morro-android-story">
+      <p className="case-detail-label font-mono">Android prototype</p>
+      <h3 id="morro-android-title">From idea to itinerary<span className="text-signal">.</span></h3>
+      <p className="morro-android-description">The mobile design keeps finding an activity and booking it separate. Travellers can save an idea to their day without committing to it.</p>
+      <ol className="morro-android-steps">
+        {steps.map((step, index) => (
+          <li key={step.src}>
+            <figure>
+              <CaseStudyPreviewImage item={step} gallery={steps} />
+              <figcaption><span aria-hidden="true">{index + 1}.</span> {step.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+      <div className="morro-android-walkthrough">
+        <div>
+          <p className="case-detail-label font-mono">28-second demo</p>
+          <h4 id="morro-video-title">Four stops. One itinerary.</h4>
+          <p id="morro-video-description">This silent prototype walkthrough adds Kyoto as a fourth stop, switches from Day 4 to Day 5, and saves Gold Leaf Crafting to the itinerary without booking it.</p>
+        </div>
+        <video aria-labelledby="morro-video-title" aria-describedby="morro-video-description"
+          width={780} height={1688} preload="none" controls playsInline
+          poster={`${root}/walkthrough-poster.webp`}>
+          <source src={`${root}/walkthrough.mp4`} type="video/mp4" />
+          <a href={`${root}/walkthrough.mp4`}>Download the prototype walkthrough</a>
+        </video>
+      </div>
+      <p className="morro-android-credit">Workshop imagery: <a href="https://www.viator.com/tours/Kanazawa/Gold-Leaf-crafting-in-Higashi-chayagai-Kanazawa/d4699-13441P435">Viator activity listing</a>.</p>
+    </section>
+  );
+}

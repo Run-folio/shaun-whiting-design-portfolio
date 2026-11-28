@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { MorroviaAndroidHero, MorroviaAndroidStory, MorroviaTransportComparison } from "@/components/morrovia-android-media";
 import { BrandWave } from "@/components/brand-wave";
 import { ArrowRight, Layers3, UserRound, UsersRound } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
@@ -58,8 +60,8 @@ export function CaseStudyDetail({ study, nextStudy }: { study: CaseStudy; nextSt
           </nav>
           <section id="context" className="case-detail-context case-detail-container" aria-label="Project overview">
             <div className="case-detail-feature">
-              <figure id="artifact" className="case-detail-product">
-                <CaseStudyImage item={heroMedia} gallery={imageGallery} hero />
+              <figure id="artifact" className={isMorrovia ? "case-detail-product morro-android-hero" : "case-detail-product"}>
+                {isMorrovia ? <MorroviaAndroidHero /> : <CaseStudyImage item={heroMedia} gallery={imageGallery} hero />}
               </figure>
               <div className="case-detail-challenge">
                 <h2 className="case-detail-challenge-title">The challenge</h2>
@@ -96,7 +98,10 @@ export function CaseStudyDetail({ study, nextStudy }: { study: CaseStudy; nextSt
             <section id="decisions" className="px-6 py-16 sm:px-8 sm:py-20 lg:px-20 lg:py-28 xl:px-24">
               <div className="mx-auto max-w-[1200px] space-y-20">
                 {decisions.map((section, index) => (
-                  <DecisionSection key={section.title} section={section} index={index} gallery={imageGallery} />
+                  <Fragment key={section.title}>
+                    <DecisionSection section={section} index={index} gallery={imageGallery} morroviaTransport={isMorrovia && index === 1} />
+                    {isMorrovia && index === 0 ? <MorroviaAndroidStory /> : null}
+                  </Fragment>
                 ))}
               </div>
             </section>
@@ -263,7 +268,9 @@ function DecisionSection({
   section,
   index,
   gallery,
+  morroviaTransport = false,
 }: {
+  morroviaTransport?: boolean;
   section: {
     eyebrow?: string;
     title: string;
@@ -302,7 +309,7 @@ function DecisionSection({
   const visual = section.comparison || media?.length ? (
     <div className="space-y-6">
       {section.comparison ? <BeforeAfterSlider before={section.comparison.before} after={section.comparison.after} label={section.comparison.label} beforeLabel={section.comparison.beforeLabel} afterLabel={section.comparison.afterLabel} gallery={gallery} /> : null}
-      {media?.length ? <MediaGrid items={media} gallery={gallery} /> : null}
+      {media?.length ? morroviaTransport ? <MorroviaTransportComparison web={media[0]} /> : <MediaGrid items={media} gallery={gallery} /> : null}
     </div>
   ) : null;
 

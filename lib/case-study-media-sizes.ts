@@ -1,5 +1,9 @@
 // Existing product assets: measured intrinsic dimensions, no cropped/stretched UI.
 export const caseStudyMediaSizes: Record<string, {width:number; height:number}> = {
+  "/morrovia/android/transport.webp": { width: 780, height: 1688 },
+  "/morrovia/android/itinerary.webp": { width: 780, height: 1688 },
+  "/morrovia/android/activity-picker.webp": { width: 780, height: 1688 },
+  "/morrovia/android/activity-added.webp": { width: 780, height: 1688 },
   "/morrovia/itinerary-2026-11.webp": { width: 1600, height: 1050 },
   "/morrovia/transport-2026-11.webp": { width: 1600, height: 1050 },
   "/morrovia/map-2026-11.webp": { width: 1600, height: 1000 },
