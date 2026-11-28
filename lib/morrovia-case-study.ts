@@ -16,7 +16,8 @@ export const morroviaCaseStudy: CaseStudy = {
   team: "Independent product",
   intro: {
     challenge: [
-      "Changing one stop can mean rechecking nights, connections and bookings across maps, spreadsheets and booking sites. Travellers need a plan they can edit without rebuilding the trip.",
+      "A multi-stop trip is a set of connected decisions: where to go, how long to stay and how to get between places. Those decisions are often scattered across maps, spreadsheets, booking sites and notes.",
+      "Changing one stop can mean rechecking nights, connections and bookings. A trip plan needs to be easy to revise and clear about which transfers and timings still need checking.",
     ],
     approach: [
       "I shaped the product direction, planning flows and interface, using AI-assisted implementation to turn design decisions into working screens. The focus is one editable plan, visible uncertainty and traveller control.",

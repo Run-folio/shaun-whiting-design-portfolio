@@ -4,8 +4,8 @@ import type { CaseStudyMedia } from "@/lib/case-studies";
 
 const root = "/morrovia/android";
 const heroScreens = [
-  { file: "overview", alt: "Android prototype trip overview with destinations, dates and stop cards" },
-  { file: "map", alt: "Android prototype map showing the route between Tokyo, Kanazawa and Takayama" },
+  { file: "overview-v2", alt: "Android prototype trip overview with destinations, dates and stop cards" },
+  { file: "map-v2", alt: "Android prototype map showing the route between Tokyo, Kanazawa and Takayama" },
 ];
 const steps: CaseStudyMedia[] = [
   { src: `${root}/itinerary.webp`, alt: "Kanazawa itinerary with a 16:00 slot marked Add a plan", caption: "Start in the itinerary" },
@@ -17,18 +17,29 @@ export function MorroviaAndroidHero() {
   return (
     <>
       <figcaption className="font-mono">Android prototype</figcaption>
-      <div className="morro-android-hero-screens">
-        {heroScreens.map(({ file, alt }) => (
-          <Image key={file} src={`${root}/${file}.webp`} width={780} height={1688}
-            alt={alt} sizes="(max-width: 760px) 42vw, (max-width: 1700px) 26vw, 420px" />
-        ))}
+      <div className="morro-android-art">
+        <div className="morro-android-route-key">
+          <p className="font-mono">Sample trip</p>
+          <p className="morro-android-route-country">Japan</p>
+          <ol aria-label="Sample route stops">
+            <li>Tokyo</li>
+            <li>Kanazawa</li>
+            <li>Takayama</li>
+          </ol>
+        </div>
+        <div className="morro-android-hero-screens">
+          {heroScreens.map(({ file, alt }) => (
+            <Image key={file} src={`${root}/${file}.webp`} width={780} height={1688}
+              alt={alt} sizes="(max-width: 760px) 42vw, (max-width: 1700px) 24vw, 300px" />
+          ))}
+        </div>
       </div>
     </>
   );
 }
 
 const transportApp: CaseStudyMedia = {
-  src: `${root}/transport.webp`, alt: "Android prototype transport showing the Tokyo to Kanazawa rail leg, estimated duration and Not booked status",
+  src: `${root}/transport-v2.webp`, alt: "Android prototype transport showing the Tokyo to Kanazawa rail leg, estimated duration and Not booked status",
   caption: "Android prototype",
 };
 

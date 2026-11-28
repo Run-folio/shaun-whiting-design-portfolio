@@ -140,9 +140,33 @@
 .case-detail-highlights .case-detail-outcomes-grid dt { margin-top:.3rem; }
 
 /* Morrovia only: prototype imagery should read as evidence, not a shipped app. */
-.morro-android-hero { background:var(--case-navy); color:var(--case-paper); padding:clamp(.85rem,2.1vw,2.25rem); }
+.morro-android-hero { position:relative; isolation:isolate; background:var(--case-navy); color:var(--case-paper); padding:clamp(.9rem,2vw,2rem); }
 .morro-android-hero figcaption { color:var(--case-aqua); font-size:.73rem; line-height:1.4; letter-spacing:.12em; text-transform:uppercase; margin-bottom:clamp(.8rem,1.6vw,1.5rem); }
-.morro-android-hero-screens { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.55rem,1.6vw,1.4rem); max-width:46rem; margin-inline:auto; }
+.morro-android-art { position:relative; display:grid; grid-template-columns:minmax(6rem,.31fr) minmax(0,1fr); gap:clamp(.8rem,1.6vw,1.6rem); align-items:center; }
+.morro-android-route-key { min-width:0; padding-inline-start:clamp(0rem,.7vw,.8rem); }
+.morro-android-route-key .font-mono { color:var(--case-paper); opacity:.75; font-size:.67rem; text-transform:uppercase; letter-spacing:.1em; }
+.morro-android-route-country { margin:.35rem 0 1.05rem; font-size:clamp(1.65rem,2.9vw,3.7rem); font-weight:470; letter-spacing:-.045em; line-height:1; }
+.morro-android-route-key ol { list-style:none; position:relative; margin:0; padding:0; display:grid; gap:.65rem; }
+.morro-android-route-key ol::before { content:""; position:absolute; inset-block:.5em; left:3px; width:1px; background:var(--case-aqua); opacity:.48; }
+.morro-android-route-key li { position:relative; display:flex; align-items:center; gap:.6rem; font-size:clamp(.76rem,1vw,1rem); }
+.morro-android-route-key li::before { content:""; width:7px; height:7px; background:var(--case-aqua); border-radius:50%; flex:none; }
+.morro-android-hero-screens { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.84fr); align-items:end; gap:clamp(.55rem,1.7vw,1.55rem); max-width:24rem; margin-inline:auto; }
+.case-detail #vision + #decisions { padding-block-start:0; }
+.case-detail #vision + #decisions > div { padding-block-start:clamp(1.8rem,3.8vw,3.75rem); border-top:1px solid var(--case-rule); }
+@media (max-width:970px) {
+  .morro-android-art { grid-template-columns:minmax(0,1fr); }
+  .morro-android-hero-screens { grid-row:1; }
+  .morro-android-route-key { display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem .8rem; padding-inline-start:0; }
+  .morro-android-route-country { margin:0; font-size:1.25rem; }
+  .morro-android-route-key .font-mono { display:none; }
+  .morro-android-route-key ol { display:flex; flex-wrap:wrap; gap:.35rem .6rem; }
+  .morro-android-route-key ol::before { content:none; }
+  .morro-android-route-key li { gap:.4rem; }
+}
+@media (max-width:760px) {
+  .morro-android-hero-screens { max-width:16.25rem; }
+  .morro-android-hero-screens img:last-child { margin-bottom:-5px; }
+}
 .morro-android-hero-screens img { display:block; width:100%; height:auto; border-radius:clamp(.5rem,1.4vw,1.35rem); }
 
 .case-detail #decisions .morro-android-story { margin-block-start:clamp(1.5rem,3.1vw,2.8rem); padding-block-start:clamp(1.5rem,3vw,2.6rem); border-top:1px solid var(--case-rule); }

@@ -13,9 +13,9 @@ const { 0: html, 1: home, 2: other } = await Promise.all([
 ]);
 const article = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/)?.[0]?.replaceAll("%2F", "/") || "";
 const ordered = [
-  "android/overview.webp", "android/map.webp", "Start with intent",
+  "android/overview-v2.webp", "android/map-v2.webp", "Start with intent",
   "android/itinerary.webp", "android/activity-picker.webp", "android/activity-added.webp",
-  "android/walkthrough.mp4", "Make the journey between places", "android/transport.webp",
+  "android/walkthrough.mp4", "Make the journey between places", "android/transport-v2.webp",
   "transport-2026-11.webp", "map-2026-11.webp",
 ];
 let cursor = -1;
@@ -25,6 +25,9 @@ for (const token of ordered) {
   cursor = index;
 }
 assert.doesNotMatch(article, /itinerary-2026-11\.webp/);
+assert.match(article, /class="morro-android-route-key"/);
+assert.match(article, /Those decisions are often scattered/);
+assert.match(article, /which transfers and timings still need checking/);
 const video = article.match(/<video\b[^>]*>/)?.[0]?.replaceAll("%2F", "/") || "";
 assert.match(video, /preload="none"/);
 assert.match(video, /controls=""/);
