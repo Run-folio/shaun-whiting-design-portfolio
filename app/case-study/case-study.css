@@ -68,6 +68,8 @@
 /* An overview and its following section share one gap rather than stacking their default spacing. */
 .case-detail-context:has(+ :is(#vision,#walkthrough,#decisions)) { padding-block-end:clamp(1.5rem,2.5vw,2.25rem); }
 .case-detail-context + :is(#vision,#walkthrough,#decisions) { padding-block-start:clamp(1.5rem,2.5vw,2.25rem); }
+.case-detail-context + #vision { padding-block-start:0; }
+.case-detail-context + #vision > .case-detail-vision-inner { padding-block-start:clamp(1.5rem,2.5vw,2.25rem); border-top:1px solid var(--case-rule); }
 /* Mark the transition from the overview to the narrower decision stories. */
 .case-detail-context:has(+ #decisions) { position:relative; }
 .case-detail-context:has(+ #decisions)::after {

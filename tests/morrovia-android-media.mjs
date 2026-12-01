@@ -14,7 +14,7 @@ const { 0: html, 1: home, 2: other } = await Promise.all([
 const article = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/)?.[0]?.replaceAll("%2F", "/") || "";
 const ordered = [
   'id="artifact"', "homepage-2026-11.webp", 'id="vision"',
-  "android/overview-v2.webp", "android/map-v2.webp", "Start with intent",
+  "case-detail-vision-inner", 'id="android-overview"', "android/overview-v2.webp", "android/map-v2.webp", "Start with intent",
   "android/itinerary.webp", "android/activity-picker.webp", "android/activity-added.webp",
   "android/walkthrough.mp4", "Make the journey between places", "android/transport-v2.webp",
   "transport-2026-11.webp", "map-2026-11.webp",

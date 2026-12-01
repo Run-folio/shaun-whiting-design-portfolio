@@ -77,11 +77,11 @@ export function CaseStudyDetail({ study, nextStudy }: { study: CaseStudy; nextSt
 
           {visionSection ? (
             <section id="vision" className="px-6 pb-14 sm:px-8 lg:px-20 xl:px-24">
-              <Reveal className="mx-auto max-w-[1200px]">
+              <Reveal className="case-detail-vision-inner mx-auto max-w-[1200px]">
                 <SectionEyebrow>Product vision</SectionEyebrow>
                 <h2 className="mt-4 text-3xl font-[340] leading-[1.08] tracking-[-0.025em]">{visionSection.title}</h2>
                 <p className="mt-6 max-w-4xl text-lg font-[330] leading-[1.55] text-black/72">{visionSection.body}</p>
-                <figure className="morro-android-hero mt-8 overflow-hidden rounded-lg">
+                <figure id="android-overview" className="morro-android-hero mt-8 overflow-hidden rounded-lg">
                   <MorroviaAndroidHero />
                 </figure>
               </Reveal>
