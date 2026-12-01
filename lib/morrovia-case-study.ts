@@ -7,7 +7,7 @@ export const morroviaCaseStudy: CaseStudy = {
   eyebrow: "Morrovia | Travel | AI-assisted planning",
   title: "Complex trips, made simple",
   summary:
-    "Founding, designing and building a travel-planning beta that brings a multi-stop route, itinerary and connections into one editable plan.",
+    "Morrovia is a travel-planning beta for building and adapting multi-stop trips without starting over.",
   image: "/morrovia/homepage-2026-11.webp",
   imageAlt: "Morrovia’s Plan and Describe search above seven featured routes in Our Picks",
   role: "Founder, product design and AI-assisted building",
@@ -16,27 +16,27 @@ export const morroviaCaseStudy: CaseStudy = {
   team: "Independent product",
   intro: {
     challenge: [
-      "A multi-stop trip is a set of connected decisions: where to go, how long to stay and how to get between places. Those decisions are often scattered across maps, spreadsheets, booking sites and notes.",
-      "Changing one stop can mean rechecking nights, connections and bookings. A trip plan needs to be easy to revise and clear about which transfers and timings still need checking.",
+      "Planning one stop is easy enough. Change a city or move a date on a longer trip and suddenly you’re checking nights, trains and bookings across half a dozen tabs.",
+      "I wanted to make those changes manageable without giving travellers false confidence that every connection would work.",
     ],
     approach: [
-      "I shaped the product direction, planning flows and interface, using AI-assisted implementation to turn design decisions into working screens. The focus is one editable plan, visible uncertainty and traveller control.",
+      "I designed Morrovia around one editable trip. The route, itinerary and map stay connected, and suggestions stay separate from anything the traveller has booked.",
     ],
     outcome: [
-      "Morrovia is a public beta bringing route planning, itineraries and connections into one editable workspace.",
+      "The core flow is live in the web beta. The Android prototype explores how the same planning decisions work on a phone.",
     ],
   },
   metrics: [
     { value: "Public beta", label: "Product stage" },
-    { value: "AI-assisted build", label: "From design to working product" },
-    { value: "Connected planning", label: "Stops and transport in one plan" },
-    { value: "Editable itinerary", label: "Travellers stay in control" },
+    { value: "AI-assisted build", label: "How I built the beta" },
+    { value: "One trip plan", label: "Routes and days stay in sync" },
+    { value: "Editable itinerary", label: "Change plans as you go" },
   ],
   overviewMedia: [
     {
       src: "/morrovia/transport-2026-11.webp",
       alt: "Morrovia’s Japan and South Korea connections, with the estimated Tokyo–Kanazawa rail leg expanded",
-      caption: "Transport mode, estimated duration and booking state stay visible between stops.",
+      caption: "An estimated journey time helps with planning without implying a reservation.",
       wide: true,
     },
   ],
@@ -49,14 +49,14 @@ export const morroviaCaseStudy: CaseStudy = {
   sections: [
     {
       eyebrow: "Product vision",
-      title: "A living plan, from first idea to departure",
-      body: "The vision is a planning companion that helps someone shape a complex trip without losing control of it. A route is the starting point, then places, nights, activities and transport become parts of the same plan. The experience should support both exploration and practical decisions: what could this trip look like, and what still needs checking before I rely on it?",
+      title: "A trip is never finished on the first pass",
+      body: "Early on, people want to see what’s possible. Closer to departure, they need to know what they can rely on. I wanted the same trip plan to work for both, so they could try a different route without losing track of what was already decided.",
     },
     {
       eyebrow: "Decision 01 | 03",
-      title: "Start with intent, not a long form",
-      body: "The public homepage offers two starting points: choose stops or describe a trip. I designed the flow around turning that intent into a suggested route the traveller can review and change. The aim is a useful starting point with visible assumptions, rather than a finished answer to accept. The itinerary brings day-by-day planning and activity ideas into the same workspace.",
-      resultChip: "Design principle → a starting point the traveller can change",
+      title: "Give travellers a starting point they can change",
+      body: "Some travellers know their stops; others only know the kind of trip they want. I gave them two ways in, then brought both into the same editable route. They can see what’s been suggested and change it before planning the details.",
+      resultChip: "Two ways in, one editable plan",
       media: [{
         src: "/morrovia/itinerary-2026-11.webp",
         alt: "Tokyo day plan with a Mount Fuji and Hakone activity, the itinerary and a map",
@@ -65,60 +65,59 @@ export const morroviaCaseStudy: CaseStudy = {
     },
     {
       eyebrow: "Decision 02 | 03",
-      title: "Make the journey between places realistic",
-      body: "A route on a map is not proof that a connection works. I designed distinct states for transport mode, planning estimates, booking status and transfers that need checking. The public experience presents travel between stops and flags timing to confirm.",
-      resultChip: "Design principle → show uncertainty where the decision happens",
+      title: "Make it clear which connections need checking",
+      body: "A line on a map can make a transfer look settled before anyone’s checked it. I separated estimates from bookings and put the warning on the leg it applies to, so travellers know what to verify before they build the rest of the day around it.",
+      resultChip: "Flag uncertainty on the leg it affects",
       media: [
         {
           src: "/morrovia/transport-2026-11.webp",
           alt: "Morrovia connections showing transport mode, estimated duration and booking state",
-          caption: "Transport mode, estimated duration and booking state stay visible between stops.",
+          caption: "An estimated journey time helps with planning without implying a reservation.",
           wide: true,
         },
       ],
     },
     {
       eyebrow: "Decision 03 | 03",
-      title: "Treat the saved trip as the product",
-      body: "My Trips gives the plan a place to return to. I designed the route, itinerary and map as connected views of the same saved trip, so travellers can pick up their planning where they left off.",
-      resultChip: "Design principle → reliability earns the right to feel simple",
+      title: "Make it easy to pick up where you left off",
+      body: "People plan trips over several sessions. I made the saved trip the source for the route, itinerary and map, so coming back means editing the plan they already made instead of generating another one.",
+      resultChip: "Keep edits in the plan people return to",
       media: [
         {
           src: "/morrovia/map-2026-11.webp",
           alt: "Morrovia route map linking seven Japanese and South Korean stops, with the first Tokyo day selected",
-          caption: "The full route keeps stop order and travel between places in view.",
+          caption: "The map gives changes to one stop context in the rest of the trip.",
           wide: true,
         },
       ],
     },
     {
       eyebrow: "AI-assisted building",
-      title: "Close the gap between a design and a working product",
-      body: "As founder and designer, I moved between product direction, interaction design and AI-assisted implementation. I defined the trip structure, editing flows, uncertainty states and recovery behaviour, then used working screens to expose constraints a static prototype could hide. AI supported implementation and iteration; product judgement, review and verification remained my responsibility.",
+      title: "Test the parts a prototype can hide",
+      body: "I used AI to help build working flows sooner. That let me test what a prototype could skip: whether edits survive sign-in, what happens when a save fails, and whether someone can reopen and keep working on the same trip. I set those rules and checked the behaviour in the build.",
     },
 
   ],
   impact: {
     quantitative: [],
     qualitative: [
-      "Stage|Beta; still being validated",
-      "Product evidence|Search, itinerary, transport and saved-trip map",
-      "Commercial outcomes|No verified figures reported",
-      "Release scope|Public beta",
+      "Stage|Public web beta",
+      "Mobile scope|Android prototype",
+      "Commercial impact|Not yet verified",
     ],
   },
   nextSteps: [
     {
-      title: "Trust is part of the interface",
-      text: "An estimate, a booking and a connection needing confirmation must feel different. Clarity about uncertainty is as useful as the recommendation itself.",
+      title: "Can travellers spot what still needs checking?",
+      text: "I’d watch whether people can tell what’s estimated, what’s booked and what they still need to confirm without being prompted.",
     },
     {
-      title: "Reliability comes before polish",
-      text: "A beautiful generated itinerary is not enough. Editing, saving, reopening and recovery determine whether someone can depend on the plan.",
+      title: "Can they change a plan without rebuilding it?",
+      text: "I’d ask people to change a stop, leave and come back, then see where they hesitate or have to redo work.",
     },
     {
-      title: "Validate with real planning",
-      text: "Use observed travel-planning sessions to assess comprehension and friction. Establish a baseline before reporting adoption or business impact.",
+      title: "Use real trips to test both",
+      text: "The next step is to observe people planning trips they actually intend to take, then use those sessions as a baseline for future changes.",
     },
   ],
 };

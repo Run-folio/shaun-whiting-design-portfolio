@@ -14,9 +14,9 @@ const { 0: html, 1: home, 2: other } = await Promise.all([
 const article = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/)?.[0]?.replaceAll("%2F", "/") || "";
 const ordered = [
   'id="artifact"', "homepage-2026-11.webp", 'id="android-demo"', "Plan a trip through Japan.", "android/walkthrough.mp4", "case-detail-abstract", 'id="vision"',
-  "case-detail-vision-inner", 'id="android-overview"', "android/overview-v2.webp", "android/map-v2.webp", "Start with intent",
+  "case-detail-vision-inner", 'id="android-overview"', "android/overview-v2.webp", "android/map-v2.webp", "Give travellers a starting point",
   "android/itinerary.webp", "android/activity-picker.webp", "android/activity-added.webp",
-  "Make the journey between places", "android/transport-v2.webp",
+  "Make it clear which connections need checking", "android/transport-v2.webp",
   "transport-2026-11.webp", "map-2026-11.webp",
 ];
 let cursor = -1;
@@ -30,8 +30,8 @@ assert.match(article, /class="morro-android-route-key"/);
 const hero = article.match(/<figure\b[^>]*id="artifact"[^>]*>[\s\S]*?<\/figure>/)?.[0] || "";
 assert.match(hero, /homepage-2026-11\.webp/);
 assert.doesNotMatch(hero, /morro-android|\/morrovia\/android/);
-assert.match(article, /Those decisions are often scattered/);
-assert.match(article, /which transfers and timings still need checking/);
+assert.match(article, /and suddenly you’re checking nights/);
+assert.match(article, /false confidence that every connection would work/);
 const video = article.match(/<video\b[^>]*>/)?.[0]?.replaceAll("%2F", "/") || "";
 assert.equal([...article.matchAll(/<video\b/g)].length, 1);
 assert.match(article, /save an activity to your itinerary without booking it/);

@@ -145,9 +145,9 @@ export function CaseStudyDetail({ study, nextStudy }: { study: CaseStudy; nextSt
           <section id="impact" className="px-6 py-16 sm:px-8 sm:py-20 lg:px-20 lg:py-24 xl:px-24">
             <Reveal className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[minmax(0,0.32fr)_minmax(0,0.68fr)]">
               <div>
-                <SectionEyebrow>{isMorrovia ? "Beta outcomes" : "Impact"}</SectionEyebrow>
+                <SectionEyebrow>{isMorrovia ? "Release status" : "Impact"}</SectionEyebrow>
                 <h2 className="mt-4 text-3xl font-[340] leading-[1.08] tracking-[-0.025em]">
-                  {isMorrovia ? "What the beta shows so far" : "What changed"}<span className="text-signal">.</span>
+                  {isMorrovia ? "Where the product stands" : "What changed"}<span className="text-signal">.</span>
                 </h2>
               </div>
               <ImpactTable items={[...study.impact.quantitative, ...study.impact.qualitative]} />
@@ -183,7 +183,7 @@ export function CaseStudyDetail({ study, nextStudy }: { study: CaseStudy; nextSt
             <section id="next-steps" className="px-6 pb-16 sm:px-8 sm:pb-20 lg:px-20 lg:pb-28 xl:px-24">
               <div className="mx-auto max-w-[1200px]">
                 <Reveal>
-                  <SectionEyebrow>{isMorrovia ? "Lessons and next steps" : "Future opportunities"}</SectionEyebrow>
+                  <SectionEyebrow>{isMorrovia ? "What I’d test next" : "Future opportunities"}</SectionEyebrow>
                 </Reveal>
                 <StaggerGroup className="mt-8 grid gap-4 md:grid-cols-3" staggerDelay={0.07}>
                   {study.nextSteps.map((step) => (

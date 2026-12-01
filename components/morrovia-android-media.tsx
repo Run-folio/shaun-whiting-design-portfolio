@@ -8,9 +8,9 @@ const heroScreens = [
   { file: "map-v2", alt: "Android prototype map showing the route between Tokyo, Kanazawa and Takayama" },
 ];
 const steps: CaseStudyMedia[] = [
-  { src: `${root}/itinerary.webp`, alt: "Kanazawa itinerary with a 16:00 slot marked Add a plan", caption: "Start in the itinerary" },
-  { src: `${root}/activity-picker.webp`, alt: "Activity picker with photos and Gold Leaf Crafting selected", caption: "Choose an activity" },
-  { src: `${root}/activity-added.webp`, alt: "Gold Leaf Crafting appears on Day 5, marked Not booked", caption: "Save it to the day" },
+  { src: `${root}/itinerary.webp`, alt: "Kanazawa itinerary with a 16:00 slot marked Add a plan", caption: "Start from a time that’s free" },
+  { src: `${root}/activity-picker.webp`, alt: "Activity picker with photos and Gold Leaf Crafting selected", caption: "Compare ideas without leaving the plan" },
+  { src: `${root}/activity-added.webp`, alt: "Gold Leaf Crafting appears on Day 5, marked Not booked", caption: "Keep the idea without booking it" },
 ];
 
 export function MorroviaAndroidHero() {
@@ -62,7 +62,7 @@ export function MorroviaAndroidStory() {
     <section id="android-prototype" aria-labelledby="morro-android-title" className="morro-android-story">
       <p className="case-detail-label font-mono">Android prototype</p>
       <h3 id="morro-android-title">From idea to itinerary<span className="text-signal">.</span></h3>
-      <p className="morro-android-description">The mobile design keeps finding an activity and booking it separate. Travellers can save an idea to their day without committing to it.</p>
+      <p className="morro-android-description">I started from an open slot so travellers don’t have to pick the day and time twice. Once an idea is saved, “Not booked” makes it clear there’s still a decision to make.</p>
       <ol className="morro-android-steps">
         {steps.map((step, index) => (
           <li key={step.src}>

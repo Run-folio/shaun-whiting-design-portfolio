@@ -5,7 +5,7 @@ export const caseStudyOrder = ["rio", "returns-platform", "morrovia", "returns-k
 // Presentation choices use existing case evidence; underlying case data stays intact.
 export function caseStudyPresentation(study: CaseStudy) {
   const hero = study.slug === "rio" ? study.heroTestMedia!.desktop
-    : study.slug === "morrovia" ? { src: "/morrovia/homepage-2026-11.webp", alt: "Morrovia’s Plan and Describe search above seven featured routes in Our Picks", caption: "Choose stops or describe a trip, with suggested journeys to explore." }
+    : study.slug === "morrovia" ? { src: "/morrovia/homepage-2026-11.webp", alt: "Morrovia’s Plan and Describe search above seven featured routes in Our Picks", caption: "Two ways to start, depending on how much of the trip you’ve already decided." }
     : study.slug === "farfetch" ? study.postDecisionsShowcase!.media
     : study.overviewMedia![0];
   const intro = headerCopy[study.slug] ?? study.summary;
@@ -25,7 +25,7 @@ export function presentCaseStudyMedia(item: CaseStudyMedia): CaseStudyMedia {
 const headerCopy: Record<string, string> = {
   "returns-platform": "One platform for customers to start returns and for retailers to set rules, route parcels and process them in store.",
   rio: "Turns paper field tickets into approved SAP service entry sheets using AI extraction, validation and exception handling.",
-  morrovia: "A travel-planning beta that brings a multi-stop route, itinerary and connections into one editable plan.",
+  morrovia: "Plan a multi-stop trip you can change as you go.",
   farfetch: "Native shopping apps, plus a future retail concept exhibited at the London Design Museum.",
 };
 
