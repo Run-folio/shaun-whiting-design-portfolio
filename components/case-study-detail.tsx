@@ -60,8 +60,8 @@ export function CaseStudyDetail({ study, nextStudy }: { study: CaseStudy; nextSt
           </nav>
           <section id="context" className="case-detail-context case-detail-container" aria-label="Project overview">
             <div className="case-detail-feature">
-              <figure id="artifact" className={isMorrovia ? "case-detail-product morro-android-hero" : "case-detail-product"}>
-                {isMorrovia ? <MorroviaAndroidHero /> : <CaseStudyImage item={heroMedia} gallery={imageGallery} hero />}
+              <figure id="artifact" className="case-detail-product">
+                <CaseStudyImage item={heroMedia} gallery={imageGallery} hero />
               </figure>
               <div className="case-detail-challenge">
                 <h2 className="case-detail-challenge-title">The challenge</h2>
@@ -81,6 +81,9 @@ export function CaseStudyDetail({ study, nextStudy }: { study: CaseStudy; nextSt
                 <SectionEyebrow>Product vision</SectionEyebrow>
                 <h2 className="mt-4 text-3xl font-[340] leading-[1.08] tracking-[-0.025em]">{visionSection.title}</h2>
                 <p className="mt-6 max-w-4xl text-lg font-[330] leading-[1.55] text-black/72">{visionSection.body}</p>
+                <figure className="morro-android-hero mt-8 overflow-hidden rounded-lg">
+                  <MorroviaAndroidHero />
+                </figure>
               </Reveal>
             </section>
           ) : null}

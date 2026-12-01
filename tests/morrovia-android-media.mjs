@@ -13,6 +13,7 @@ const { 0: html, 1: home, 2: other } = await Promise.all([
 ]);
 const article = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/)?.[0]?.replaceAll("%2F", "/") || "";
 const ordered = [
+  'id="artifact"', "homepage-2026-11.webp", 'id="vision"',
   "android/overview-v2.webp", "android/map-v2.webp", "Start with intent",
   "android/itinerary.webp", "android/activity-picker.webp", "android/activity-added.webp",
   "android/walkthrough.mp4", "Make the journey between places", "android/transport-v2.webp",
@@ -26,6 +27,9 @@ for (const token of ordered) {
 }
 assert.doesNotMatch(article, /itinerary-2026-11\.webp/);
 assert.match(article, /class="morro-android-route-key"/);
+const hero = article.match(/<figure\b[^>]*id="artifact"[^>]*>[\s\S]*?<\/figure>/)?.[0] || "";
+assert.match(hero, /homepage-2026-11\.webp/);
+assert.doesNotMatch(hero, /morro-android|\/morrovia\/android/);
 assert.match(article, /Those decisions are often scattered/);
 assert.match(article, /which transfers and timings still need checking/);
 const video = article.match(/<video\b[^>]*>/)?.[0]?.replaceAll("%2F", "/") || "";

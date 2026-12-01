@@ -16,6 +16,11 @@ export const metadata: Metadata = {
     siteName: "EasyT",
     type: "website",
   },
+  icons: {
+    icon: "/brand/morrow-route-mark-512.png",
+    shortcut: "/brand/morrow-route-mark-512.png",
+    apple: "/brand/morrow-route-mark-512.png",
+  },
   robots: { index: true, follow: true },
 };
 

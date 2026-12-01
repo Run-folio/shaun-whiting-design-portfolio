@@ -29,11 +29,6 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
   },
-  icons: {
-    icon: "/brand/morrow-route-mark-512.png",
-    shortcut: "/brand/morrow-route-mark-512.png",
-    apple: "/brand/morrow-route-mark-512.png",
-  },
 };
 
 export default function RootLayout({
