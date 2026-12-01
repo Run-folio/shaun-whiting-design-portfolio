@@ -7,6 +7,13 @@ import { BrandWave } from "@/components/brand-wave";
 import { TrackedAnchor } from "@/components/tracked-link";
 import "./folio-home.css";
 
+const socialImage = {
+  url: "/folio-social-hero-v1.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Shaun Whiting’s portfolio homepage: Complexity solved.",
+};
+
 export const metadata: Metadata = {
   title: "Shaun Whiting | Senior Product Designer",
   description: "Selected product design work in B2B SaaS, AI workflows and zero-to-one products.",
@@ -14,6 +21,13 @@ export const metadata: Metadata = {
     title: "Shaun Whiting | Senior Product Designer",
     description: "Selected product design work in B2B SaaS, AI workflows and zero-to-one products.",
     url: "https://shaunwhiting.com", siteName: "Shaun Whiting", locale: "en_GB", type: "website",
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shaun Whiting | Senior Product Designer",
+    description: "Selected product design work in B2B SaaS, AI workflows and zero-to-one products.",
+    images: [socialImage],
   },
 };
 
