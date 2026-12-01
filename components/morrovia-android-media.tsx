@@ -73,20 +73,25 @@ export function MorroviaAndroidStory() {
           </li>
         ))}
       </ol>
-      <div className="morro-android-walkthrough">
-        <div>
-          <p className="case-detail-label font-mono">28-second demo</p>
-          <h4 id="morro-video-title">Four stops. One itinerary.</h4>
-          <p id="morro-video-description">This silent prototype walkthrough adds Kyoto as a fourth stop, switches from Day 4 to Day 5, and saves Gold Leaf Crafting to the itinerary without booking it.</p>
-        </div>
-        <video aria-labelledby="morro-video-title" aria-describedby="morro-video-description"
-          width={780} height={1688} preload="none" controls playsInline
-          poster={`${root}/walkthrough-poster.webp`}>
-          <source src={`${root}/walkthrough.mp4`} type="video/mp4" />
-          <a href={`${root}/walkthrough.mp4`}>Download the prototype walkthrough</a>
-        </video>
-      </div>
       <p className="morro-android-credit">Workshop imagery: <a href="https://www.viator.com/tours/Kanazawa/Gold-Leaf-crafting-in-Higashi-chayagai-Kanazawa/d4699-13441P435">Viator activity listing</a>.</p>
+    </section>
+  );
+}
+
+export function MorroviaAndroidWalkthrough() {
+  return (
+    <section id="android-demo" className="morro-android-walkthrough" aria-labelledby="morro-video-title">
+      <div>
+        <p className="case-detail-label font-mono">Android prototype | 28 sec</p>
+        <h2 id="morro-video-title">Plan a trip through Japan.</h2>
+        <p id="morro-video-description">See how you can add Kyoto to the route and save an activity to your itinerary without booking it.</p>
+      </div>
+      <video aria-labelledby="morro-video-title" aria-describedby="morro-video-description"
+        width={780} height={1688} preload="none" controls playsInline
+        poster={`${root}/walkthrough-poster.webp`}>
+        <source src={`${root}/walkthrough.mp4`} type="video/mp4" />
+        <a href={`${root}/walkthrough.mp4`}>Download the prototype walkthrough</a>
+      </video>
     </section>
   );
 }

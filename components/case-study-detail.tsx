@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { MorroviaAndroidHero, MorroviaAndroidStory, MorroviaTransportComparison } from "@/components/morrovia-android-media";
+import { MorroviaAndroidHero, MorroviaAndroidStory, MorroviaAndroidWalkthrough, MorroviaTransportComparison } from "@/components/morrovia-android-media";
 import { BrandWave } from "@/components/brand-wave";
 import { ArrowRight, Layers3, UserRound, UsersRound } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
@@ -69,6 +69,7 @@ export function CaseStudyDetail({ study, nextStudy }: { study: CaseStudy; nextSt
                 {study.intro.challenge.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
               </div>
             </div>
+            {isMorrovia ? <MorroviaAndroidWalkthrough /> : null}
             <div className="case-detail-abstract">
               <TldrColumn title="What I did" paragraphs={study.intro.approach ?? [study.role]} />
               <TldrColumn title="The outcome" paragraphs={study.intro.outcome} />
